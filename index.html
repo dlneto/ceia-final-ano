@@ -1,96 +1,167 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
   <title>Inscrição – Ceia de Final de Ano</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <style>
-    body { font-family: Arial, sans-serif; background:#f5f5f5; }
-    .container { max-width: 900px; margin: 40px auto; background:#fff; padding: 30px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,.1); }
-    h1 { text-align:center; }
-    fieldset { border:1px solid #ccc; margin-bottom:20px; padding:15px; }
-    legend { font-weight:bold; }
-    label { display:block; margin-top:10px; }
-    input, select { width:100%; padding:8px; margin-top:5px; }
-    button { margin-top:20px; padding:12px 20px; background:#2e7d32; color:#fff; border:none; border-radius:5px; cursor:pointer; }
-    button:hover { background:#1b5e20; }
-    .acompanhante { border-top:1px dashed #ccc; padding-top:10px; margin-top:10px; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+    }
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,.1);
+    }
+    h1 {
+      text-align: center;
+    }
+    fieldset {
+      border: 1px solid #ccc;
+      margin-bottom: 20px;
+      padding: 15px;
+    }
+    legend {
+      font-weight: bold;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+    }
+    input, select {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+    }
+    button {
+      margin-top: 20px;
+      padding: 12px 20px;
+      background: #2e7d32;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #1b5e20;
+    }
+    .acompanhante {
+      border-top: 1px dashed #ccc;
+      margin-top: 10px;
+      padding-top: 10px;
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <h1>Inscrição – Ceia de Final de Ano</h1>
 
-    <form id="formInscricao">
-      <fieldset>
-        <legend>Dados do Inscrito</legend>
-        <label>Nome
-          <input type="text" name="nome" required />
-        </label>
-        <label>Data de Nascimento
-          <input type="date" name="dataNascimento" required />
-        </label>
-        <label>Sexo
-          <select name="sexo" required>
-            <option value="">Selecione</option>
-            <option value="Masculino">Masculino</option>
-            <option value="Feminino">Feminino</option>
-          </select>
-        </label>
-        <label>Telefone
-          <input type="tel" name="telefone" required />
-        </label>
-        <label>E-mail
-          <input type="email" name="email" required />
-        </label>
-      </fieldset>
+<div class="container">
+  <h1>Inscrição – Ceia de Final de Ano</h1>
 
-      <fieldset>
-        <legend>Acompanhantes (até 8)</legend>
-        <div id="acompanhantes"></div>
-        <button type="button" onclick="addAcompanhante()">Adicionar acompanhante</button>
-      </fieldset>
+  <form id="formInscricao">
 
-      <button type="submit">Enviar Inscrição</button>
-    </form>
-  </div>
+    <fieldset>
+      <legend>Dados do Inscrito</legend>
+
+      <label>Nome
+        <input type="text" name="nome" required>
+      </label>
+
+      <label>Data de nascimento
+        <input type="date" name="dataNascimento" required>
+      </label>
+
+      <label>Sexo
+        <select name="sexo" required>
+          <option value="">Selecione</option>
+          <option value="Masculino">Masculino</option>
+          <option value="Feminino">Feminino</option>
+        </select>
+      </label>
+
+      <label>Telefone (com DDD)
+        <input type="tel" name="telefone" required placeholder="5511999999999">
+      </label>
+
+      <label>E-mail
+        <input type="email" name="email" required>
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Acompanhantes (até 8)</legend>
+      <div id="acompanhantes"></div>
+      <button type="button" onclick="addAcompanhante()">Adicionar acompanhante</button>
+    </fieldset>
+
+    <button type="submit">Enviar inscrição</button>
+  </form>
+</div>
 
 <script>
 let count = 0;
+
 function addAcompanhante() {
-  if (count >= 8) return alert('Limite de 8 acompanhantes atingido');
+  if (count >= 8) {
+    alert("Limite de 8 acompanhantes atingido");
+    return;
+  }
+
   count++;
-  const div = document.createElement('div');
-  div.className = 'acompanhante';
+
+  const div = document.createElement("div");
+  div.className = "acompanhante";
+
   div.innerHTML = `
     <h4>Acompanhante ${count}</h4>
+
     <label>Nome
-      <input type="text" name="acompanhante_nome_${count}" required />
+      <input type="text" name="acompanhante_nome_${count}" required>
     </label>
+
     <label>Sexo
       <select name="acompanhante_sexo_${count}" required>
         <option value="Masculino">Masculino</option>
         <option value="Feminino">Feminino</option>
       </select>
     </label>
+
     <label>É adulto (12 anos ou mais)?
       <select name="acompanhante_adulto_${count}" required>
         <option value="Sim">Sim</option>
         <option value="Não">Não</option>
       </select>
-    </label>`;
-  document.getElementById('acompanhantes').appendChild(div);
+    </label>
+  `;
+
+  document.getElementById("acompanhantes").appendChild(div);
 }
 
-const scriptURL = 'https://script.google.com/macros/s/AKfycbxADf4Yc_TNHEH-_45A4V5oI8Dl47Z3YbU4s_OM3wioo51vWEWNwHj_6Nq_iDDj5Tg/exec';
+const scriptURL = "https://script.google.com/macros/s/AKfycbyRyG1TbDNkuKMDOGeboMJHrF1KKhaZtAtjrmVc21qcYR3qJGgw4ABNgtFQ4JwMjbw7/exec";
 
-const form = document.getElementById('formInscricao');
-form.addEventListener('submit', e => {
+const form = document.getElementById("formInscricao");
+
+form.addEventListener("submit", function(e) {
   e.preventDefault();
-  fetch(scriptURL, { method: 'POST', body: new FormData(form) })
-    .then(() => alert('Inscrição enviada com sucesso!'))
-    .catch(() => alert('Erro ao enviar inscrição'));
+
+  fetch(scriptURL, {
+    method: "POST",
+    body: new FormData(form)
+  })
+  .then(() => {
+    alert("Inscrição enviada com sucesso!");
+    form.reset();
+    document.getElementById("acompanhantes").innerHTML = "";
+    count = 0;
+  })
+  .catch(() => {
+    alert("Erro ao enviar inscrição");
+  });
 });
 </script>
+
 </body>
 </html>
