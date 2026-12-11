@@ -31,6 +31,8 @@ input:not([type=radio]):focus,select:focus{border-color:var(--gold2);box-shadow:
 .radio-group{display:flex;gap:12px;margin-top:7px}
 .radio{flex:1;display:flex;align-items:center;gap:9px;padding:13px 15px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;font-weight:500;background:#fff}
 .radio:has(input:checked){border-color:var(--gold2);background:rgba(185,141,76,.08)}
+.check{display:flex;align-items:center;gap:9px;font-weight:500;cursor:pointer}
+.check input{accent-color:var(--gold);width:18px;height:18px;margin:0}
 .radio input{accent-color:var(--gold);width:18px;height:18px;margin:0}
 .acompanhante{border-top:1px solid var(--line);padding-top:22px;margin-top:22px}
 .acompanhante h4{font-family:"Fraunces",Georgia,serif;font-size:18px;color:var(--gold);margin:0 0 16px;font-weight:600}
@@ -90,9 +92,16 @@ function addAcompanhante(){
     <div class="grid">
       <label class="full">Nome completo<input type="text" name="acompanhante_nome_${count}" required></label>
       <div><span class="field-label">Sexo</span><div class="radio-group"><label class="radio"><input type="radio" name="acompanhante_sexo_${count}" value="Masculino" required> Masculino</label><label class="radio"><input type="radio" name="acompanhante_sexo_${count}" value="Feminino"> Feminino</label></div></div>
-      <label>É adulto (12 anos ou mais)?<select name="acompanhante_adulto_${count}" required><option value="Sim">Sim</option><option value="Não">Não</option></select></label>
+      <label>Data de nascimento<input type="date" name="acompanhante_dataNascimento_${count}" required></label>
+      <label class="full">Telefone (com DDD)<input type="tel" name="acompanhante_telefone_${count}" required placeholder="5511999999999"></label>
+      <label class="check full"><input type="checkbox" onchange="mesmoTelefone(this,${count})"> Usar o mesmo telefone do inscrito principal</label>
     </div>`;
   document.getElementById("acompanhantes").appendChild(div);
+}
+function mesmoTelefone(cb,n){
+  const tel=document.querySelector(`[name="acompanhante_telefone_${n}"]`);
+  if(cb.checked){tel.value=document.querySelector('[name="telefone"]').value;tel.readOnly=true;}
+  else{tel.value="";tel.readOnly=false;}
 }
 const SUPABASE_URL="https://omcizwudjqliclbznzva.supabase.co";
 const SUPABASE_KEY="sb_publishable_HhEaCbDyDIs4s39LhYWfvg_omHtGIMw";
@@ -115,7 +124,9 @@ form.addEventListener("submit",async function(e){
     await supaInsert("inscricoes",{id:id,nome:fd.get("nome"),data_nascimento:fd.get("dataNascimento"),sexo:fd.get("sexo"),telefone:fd.get("telefone"),email:fd.get("email")});
     const acompanhantes=[];
     for(let i=1;i<=count;i++){
-      acompanhantes.push({inscricao_id:id,nome:fd.get("acompanhante_nome_"+i),sexo:fd.get("acompanhante_sexo_"+i),adulto:fd.get("acompanhante_adulto_"+i)==="Sim"});
+      const nasc=fd.get("acompanhante_dataNascimento_"+i);
+      const idade=Math.floor((Date.now()-new Date(nasc+"T12:00:00"))/(365.25*24*3600*1000));
+      acompanhantes.push({inscricao_id:id,nome:fd.get("acompanhante_nome_"+i),sexo:fd.get("acompanhante_sexo_"+i),data_nascimento:nasc,telefone:fd.get("acompanhante_telefone_"+i),adulto:idade>=12});
     }
     if(acompanhantes.length) await supaInsert("acompanhantes",acompanhantes);
     alert("Inscrição enviada com sucesso!");
