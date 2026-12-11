@@ -1,167 +1,105 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <title>Inscrição – Ceia de Final de Ano - 2026/2027</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f4f4f4;
-    }
-    .container {
-      max-width: 900px;
-      margin: 40px auto;
-      background: #fff;
-      padding: 30px;
-      border-radius: 8px;
-      box-shadow: 0 0 10px rgba(0,0,0,.1);
-    }
-    h1 {
-      text-align: center;
-    }
-    fieldset {
-      border: 1px solid #ccc;
-      margin-bottom: 20px;
-      padding: 15px;
-    }
-    legend {
-      font-weight: bold;
-    }
-    label {
-      display: block;
-      margin-top: 10px;
-    }
-    input, select {
-      width: 100%;
-      padding: 8px;
-      margin-top: 5px;
-    }
-    button {
-      margin-top: 20px;
-      padding: 12px 20px;
-      background: #2e7d32;
-      color: #fff;
-      border: none;
-      border-radius: 5px;
-      cursor: pointer;
-    }
-    button:hover {
-      background: #1b5e20;
-    }
-    .acompanhante {
-      border-top: 1px dashed #ccc;
-      margin-top: 10px;
-      padding-top: 10px;
-    }
-  </style>
+<meta charset="UTF-8">
+<title>Inscrição – Ceia de Final de Ano - 2026/2027</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f5efe3;--paper:#fffefa;--navy:#485b7c;--gold:#996f34;--gold2:#b98d4c;--line:#ede4d3;--ink:#2b2b26;--muted:#6f6a5e}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Instrument Sans",-apple-system,"Segoe UI",sans-serif;background:var(--cream);color:var(--ink);line-height:1.55}
+.hero{text-align:center;padding:56px 20px 8px}
+.hero img{max-width:220px;height:auto}
+.eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:12px;color:var(--gold);font-weight:600;margin:28px 0 10px}
+h1{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:clamp(34px,6vw,52px);line-height:1.08;margin:0 auto;max-width:640px;color:var(--navy)}
+h1 em{font-style:italic;color:var(--gold)}
+.sub{color:var(--muted);max-width:520px;margin:16px auto 0;font-size:17px}
+.rule{width:64px;height:2px;background:var(--gold2);margin:30px auto 0;border-radius:2px}
+.container{max-width:720px;margin:36px auto 24px;padding:0 18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:36px clamp(22px,5vw,44px);box-shadow:0 18px 45px rgba(72,91,124,.10)}
+fieldset{border:none;margin:0 0 34px;padding:0}
+legend{font-family:"Fraunces",Georgia,serif;font-size:23px;font-weight:600;color:var(--navy);padding:0;margin-bottom:6px}
+.legend-sub{color:var(--muted);font-size:14.5px;margin:0 0 20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.full{grid-column:1/-1}
+label{display:block;font-size:14px;font-weight:600;color:var(--ink)}
+input,select{width:100%;margin-top:7px;padding:13px 15px;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:12px;outline:none;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus{border-color:var(--gold2);box-shadow:0 0 0 4px rgba(185,141,76,.16)}
+.acompanhante{border-top:1px solid var(--line);padding-top:22px;margin-top:22px}
+.acompanhante h4{font-family:"Fraunces",Georgia,serif;font-size:18px;color:var(--gold);margin:0 0 16px;font-weight:600}
+.btn-add{margin-top:24px;background:transparent;border:1.5px dashed var(--gold2);color:var(--gold);font:inherit;font-weight:600;font-size:15px;padding:13px 22px;border-radius:999px;cursor:pointer;width:100%}
+.btn-add:hover{background:rgba(185,141,76,.08)}
+.btn-submit{width:100%;background:var(--navy);color:#fff;border:none;font:inherit;font-weight:600;font-size:17px;padding:17px;border-radius:999px;cursor:pointer;transition:background .15s}
+.btn-submit:hover{background:#3a4a66}
+.btn-submit:disabled{opacity:.6;cursor:wait}
+.foot{text-align:center;color:var(--muted);font-size:14px;padding:8px 20px 48px}
+.foot .verse{font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:16px;color:var(--navy)}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.hero{padding-top:40px}}
+</style>
 </head>
 <body>
-
-<div class="container">
-  <h1>Inscrição – Ceia de Final de Ano - 2026/2027</h1>
-
-  <form id="formInscricao">
-
+<header class="hero">
+  <img src="https://yahcampinas.com.br/logo-yah-campinas-20261029.png" alt="YAH Church Campinas">
+  <p class="eyebrow">YAH Church Campinas</p>
+  <h1>Inscrição – Ceia de Final de Ano <em>2026/2027</em></h1>
+  <p class="sub">Uma noite de comunhão e gratidão para toda a família. Preencha seus dados e garanta seu lugar à mesa.</p>
+  <div class="rule"></div>
+</header>
+<main class="container">
+  <form class="card" id="formInscricao">
     <fieldset>
-      <legend>Dados do Inscrito</legend>
-
-      <label>Nome
-        <input type="text" name="nome" required>
-      </label>
-
-      <label>Data de nascimento
-        <input type="date" name="dataNascimento" required>
-      </label>
-
-      <label>Sexo
-        <select name="sexo" required>
-          <option value="">Selecione</option>
-          <option value="Masculino">Masculino</option>
-          <option value="Feminino">Feminino</option>
-        </select>
-      </label>
-
-      <label>Telefone (com DDD)
-        <input type="tel" name="telefone" required placeholder="5511999999999">
-      </label>
-
-      <label>E-mail
-        <input type="email" name="email" required>
-      </label>
+      <legend>Dados do inscrito</legend>
+      <p class="legend-sub">Quem está fazendo a inscrição.</p>
+      <div class="grid">
+        <label class="full">Nome completo<input type="text" name="nome" required autocomplete="name"></label>
+        <label>Data de nascimento<input type="date" name="dataNascimento" required></label>
+        <label>Sexo<select name="sexo" required><option value="">Selecione</option><option value="Masculino">Masculino</option><option value="Feminino">Feminino</option></select></label>
+        <label>Telefone (com DDD)<input type="tel" name="telefone" required placeholder="5511999999999" autocomplete="tel"></label>
+        <label>E-mail<input type="email" name="email" required autocomplete="email"></label>
+      </div>
     </fieldset>
-
     <fieldset>
-      <legend>Acompanhantes (até 8)</legend>
+      <legend>Acompanhantes</legend>
+      <p class="legend-sub">Você pode inscrever até 8 acompanhantes.</p>
       <div id="acompanhantes"></div>
-      <button type="button" onclick="addAcompanhante()">Adicionar acompanhante</button>
+      <button type="button" class="btn-add" onclick="addAcompanhante()">+ Adicionar acompanhante</button>
     </fieldset>
-
-    <button type="submit">Enviar inscrição</button>
+    <button type="submit" class="btn-submit" id="btnEnviar">Enviar inscrição</button>
   </form>
-</div>
-
+</main>
+<footer class="foot">
+  <p class="verse">“Até que o mundo todo ouça.”</p>
+  <p>R. Joaquim Norberto, 84 – Jardim Santa Genebra · Campinas – SP</p>
+</footer>
 <script>
-let count = 0;
-
-function addAcompanhante() {
-  if (count >= 8) {
-    alert("Limite de 8 acompanhantes atingido");
-    return;
-  }
-
+let count=0;
+function addAcompanhante(){
+  if(count>=8){alert("Limite de 8 acompanhantes atingido");return;}
   count++;
-
-  const div = document.createElement("div");
-  div.className = "acompanhante";
-
-  div.innerHTML = `
+  const div=document.createElement("div");
+  div.className="acompanhante";
+  div.innerHTML=`
     <h4>Acompanhante ${count}</h4>
-
-    <label>Nome
-      <input type="text" name="acompanhante_nome_${count}" required>
-    </label>
-
-    <label>Sexo
-      <select name="acompanhante_sexo_${count}" required>
-        <option value="Masculino">Masculino</option>
-        <option value="Feminino">Feminino</option>
-      </select>
-    </label>
-
-    <label>É adulto (12 anos ou mais)?
-      <select name="acompanhante_adulto_${count}" required>
-        <option value="Sim">Sim</option>
-        <option value="Não">Não</option>
-      </select>
-    </label>
-  `;
-
+    <div class="grid">
+      <label class="full">Nome completo<input type="text" name="acompanhante_nome_${count}" required></label>
+      <label>Sexo<select name="acompanhante_sexo_${count}" required><option value="Masculino">Masculino</option><option value="Feminino">Feminino</option></select></label>
+      <label>É adulto (12 anos ou mais)?<select name="acompanhante_adulto_${count}" required><option value="Sim">Sim</option><option value="Não">Não</option></select></label>
+    </div>`;
   document.getElementById("acompanhantes").appendChild(div);
 }
-
-const scriptURL = "https://script.google.com/macros/s/AKfycbxIwJTOMUdzwFA29bDzEwolmuhVrGkMdeGDISRgg318wnQ111reBJiXWD5fDGWoAgW8/exec";
-
-const form = document.getElementById("formInscricao");
-
-form.addEventListener("submit", function(e) {
+const scriptURL="https://script.google.com/macros/s/AKfycbxIwJTOMUdzwFA29bDzEwolmuhVrGkMdeGDISRgg318wnQ111reBJiXWD5fDGWoAgW8/exec";
+const form=document.getElementById("formInscricao");
+form.addEventListener("submit",function(e){
   e.preventDefault();
-
-  fetch(scriptURL, {
-    method: "POST",
-    body: new FormData(form)
-  })
-  .then(() => {
-    alert("Inscrição enviada com sucesso!");
-    form.reset();
-    document.getElementById("acompanhantes").innerHTML = "";
-    count = 0;
-  })
-  .catch(() => {
-    alert("Erro ao enviar inscrição");
-  });
+  const btn=document.getElementById("btnEnviar");
+  btn.disabled=true;btn.textContent="Enviando...";
+  fetch(scriptURL,{method:"POST",body:new FormData(form)})
+  .then(()=>{alert("Inscrição enviada com sucesso!");form.reset();document.getElementById("acompanhantes").innerHTML="";count=0;})
+  .catch(()=>alert("Houve um erro ao enviar. Tente novamente."))
+  .finally(()=>{btn.disabled=false;btn.textContent="Enviar inscrição";});
 });
 </script>
-
 </body>
 </html>
