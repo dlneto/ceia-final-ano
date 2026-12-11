@@ -25,8 +25,13 @@ legend{font-family:"Fraunces",Georgia,serif;font-size:23px;font-weight:600;color
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .full{grid-column:1/-1}
 label{display:block;font-size:14px;font-weight:600;color:var(--ink)}
-input,select{width:100%;margin-top:7px;padding:13px 15px;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:12px;outline:none;transition:border-color .15s,box-shadow .15s}
-input:focus,select:focus{border-color:var(--gold2);box-shadow:0 0 0 4px rgba(185,141,76,.16)}
+input:not([type=radio]),select{width:100%;margin-top:7px;padding:13px 15px;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:12px;outline:none;transition:border-color .15s,box-shadow .15s}
+input:not([type=radio]):focus,select:focus{border-color:var(--gold2);box-shadow:0 0 0 4px rgba(185,141,76,.16)}
+.field-label{display:block;font-size:14px;font-weight:600}
+.radio-group{display:flex;gap:12px;margin-top:7px}
+.radio{flex:1;display:flex;align-items:center;gap:9px;padding:13px 15px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;font-weight:500;background:#fff}
+.radio:has(input:checked){border-color:var(--gold2);background:rgba(185,141,76,.08)}
+.radio input{accent-color:var(--gold);width:18px;height:18px;margin:0}
 .acompanhante{border-top:1px solid var(--line);padding-top:22px;margin-top:22px}
 .acompanhante h4{font-family:"Fraunces",Georgia,serif;font-size:18px;color:var(--gold);margin:0 0 16px;font-weight:600}
 .btn-add{margin-top:24px;background:transparent;border:1.5px dashed var(--gold2);color:var(--gold);font:inherit;font-weight:600;font-size:15px;padding:13px 22px;border-radius:999px;cursor:pointer;width:100%}
@@ -55,7 +60,7 @@ input:focus,select:focus{border-color:var(--gold2);box-shadow:0 0 0 4px rgba(185
       <div class="grid">
         <label class="full">Nome completo<input type="text" name="nome" required autocomplete="name"></label>
         <label>Data de nascimento<input type="date" name="dataNascimento" required></label>
-        <label>Sexo<select name="sexo" required><option value="">Selecione</option><option value="Masculino">Masculino</option><option value="Feminino">Feminino</option></select></label>
+        <div><span class="field-label">Sexo</span><div class="radio-group"><label class="radio"><input type="radio" name="sexo" value="Masculino" required> Masculino</label><label class="radio"><input type="radio" name="sexo" value="Feminino"> Feminino</label></div></div>
         <label>Telefone (com DDD)<input type="tel" name="telefone" required placeholder="5511999999999" autocomplete="tel"></label>
         <label>E-mail<input type="email" name="email" required autocomplete="email"></label>
       </div>
@@ -84,7 +89,7 @@ function addAcompanhante(){
     <h4>Acompanhante ${count}</h4>
     <div class="grid">
       <label class="full">Nome completo<input type="text" name="acompanhante_nome_${count}" required></label>
-      <label>Sexo<select name="acompanhante_sexo_${count}" required><option value="Masculino">Masculino</option><option value="Feminino">Feminino</option></select></label>
+      <div><span class="field-label">Sexo</span><div class="radio-group"><label class="radio"><input type="radio" name="acompanhante_sexo_${count}" value="Masculino" required> Masculino</label><label class="radio"><input type="radio" name="acompanhante_sexo_${count}" value="Feminino"> Feminino</label></div></div>
       <label>É adulto (12 anos ou mais)?<select name="acompanhante_adulto_${count}" required><option value="Sim">Sim</option><option value="Não">Não</option></select></label>
     </div>`;
   document.getElementById("acompanhantes").appendChild(div);
