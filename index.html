@@ -127,7 +127,9 @@ form.addEventListener("submit",async function(e){
     const acompanhantes=[];
     for(let i=1;i<=count;i++){
       const nasc=fd.get("acompanhante_dataNascimento_"+i);
-      const idade=Math.floor((Date.now()-new Date(nasc+"T12:00:00"))/(365.25*24*3600*1000));
+      const ceia=new Date(2026,11,31),dn=new Date(nasc+"T12:00:00");
+      let idade=ceia.getFullYear()-dn.getFullYear();
+      if(ceia.getMonth()<dn.getMonth()||(ceia.getMonth()===dn.getMonth()&&ceia.getDate()<dn.getDate()))idade--;
       acompanhantes.push({inscricao_id:id,nome:fd.get("acompanhante_nome_"+i),sexo:fd.get("acompanhante_sexo_"+i),data_nascimento:nasc,telefone:fd.get("acompanhante_telefone_"+i),adulto:idade>=12});
     }
     if(acompanhantes.length) await supaInsert("acompanhantes",acompanhantes);
