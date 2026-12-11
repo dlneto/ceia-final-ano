@@ -89,16 +89,37 @@ function addAcompanhante(){
     </div>`;
   document.getElementById("acompanhantes").appendChild(div);
 }
-const scriptURL="https://script.google.com/macros/s/AKfycbxIwJTOMUdzwFA29bDzEwolmuhVrGkMdeGDISRgg318wnQ111reBJiXWD5fDGWoAgW8/exec";
+const SUPABASE_URL="https://omcizwudjqliclbznzva.supabase.co";
+const SUPABASE_KEY="sb_publishable_HhEaCbDyDIs4s39LhYWfvg_omHtGIMw";
+async function supaInsert(table,row){
+  const r=await fetch(SUPABASE_URL+"/rest/v1/"+table,{
+    method:"POST",
+    headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Content-Type":"application/json","Prefer":"return=minimal"},
+    body:JSON.stringify(row)
+  });
+  if(!r.ok) throw new Error(await r.text());
+}
 const form=document.getElementById("formInscricao");
-form.addEventListener("submit",function(e){
+form.addEventListener("submit",async function(e){
   e.preventDefault();
   const btn=document.getElementById("btnEnviar");
   btn.disabled=true;btn.textContent="Enviando...";
-  fetch(scriptURL,{method:"POST",body:new FormData(form)})
-  .then(()=>{alert("Inscrição enviada com sucesso!");form.reset();document.getElementById("acompanhantes").innerHTML="";count=0;})
-  .catch(()=>alert("Houve um erro ao enviar. Tente novamente."))
-  .finally(()=>{btn.disabled=false;btn.textContent="Enviar inscrição";});
+  const fd=new FormData(form);
+  const id=crypto.randomUUID();
+  try{
+    await supaInsert("inscricoes",{id:id,nome:fd.get("nome"),data_nascimento:fd.get("dataNascimento"),sexo:fd.get("sexo"),telefone:fd.get("telefone"),email:fd.get("email")});
+    const acompanhantes=[];
+    for(let i=1;i<=count;i++){
+      acompanhantes.push({inscricao_id:id,nome:fd.get("acompanhante_nome_"+i),sexo:fd.get("acompanhante_sexo_"+i),adulto:fd.get("acompanhante_adulto_"+i)==="Sim"});
+    }
+    if(acompanhantes.length) await supaInsert("acompanhantes",acompanhantes);
+    alert("Inscrição enviada com sucesso!");
+    form.reset();document.getElementById("acompanhantes").innerHTML="";count=0;
+  }catch(err){
+    alert("Houve um erro ao enviar. Tente novamente.");
+  }finally{
+    btn.disabled=false;btn.textContent="Enviar inscrição";
+  }
 });
 </script>
 </body>
