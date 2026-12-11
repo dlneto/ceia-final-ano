@@ -41,6 +41,7 @@ input:not([type=radio]):focus,select:focus{border-color:var(--gold2);box-shadow:
 .btn-submit{width:100%;background:var(--navy);color:#fff;border:none;font:inherit;font-weight:600;font-size:17px;padding:17px;border-radius:999px;cursor:pointer;transition:background .15s}
 .btn-submit:hover{background:#3a4a66}
 .btn-submit:disabled{opacity:.6;cursor:wait}
+.aviso-email{text-align:center;color:var(--muted);font-size:14.5px;margin:16px 0 0}
 .foot{text-align:center;color:var(--muted);font-size:14px;padding:8px 20px 48px}
 .foot .verse{font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:16px;color:var(--navy)}
 @media(max-width:560px){.grid{grid-template-columns:1fr}.hero{padding-top:40px}}
@@ -74,6 +75,7 @@ input:not([type=radio]):focus,select:focus{border-color:var(--gold2);box-shadow:
       <button type="button" class="btn-add" onclick="addAcompanhante()">+ Adicionar acompanhante</button>
     </fieldset>
     <button type="submit" class="btn-submit" id="btnEnviar">Enviar inscrição</button>
+    <p class="aviso-email">Ao enviar, você receberá um e-mail de confirmação com os dados da sua inscrição. Confira também a caixa de spam.</p>
   </form>
 </main>
 <footer class="foot">
@@ -129,7 +131,7 @@ form.addEventListener("submit",async function(e){
       acompanhantes.push({inscricao_id:id,nome:fd.get("acompanhante_nome_"+i),sexo:fd.get("acompanhante_sexo_"+i),data_nascimento:nasc,telefone:fd.get("acompanhante_telefone_"+i),adulto:idade>=12});
     }
     if(acompanhantes.length) await supaInsert("acompanhantes",acompanhantes);
-    alert("Inscrição enviada com sucesso!");
+    alert("Inscrição enviada com sucesso! Você receberá um e-mail de confirmação com os dados enviados.");
     form.reset();document.getElementById("acompanhantes").innerHTML="";count=0;
   }catch(err){
     alert("Houve um erro ao enviar. Tente novamente.");
