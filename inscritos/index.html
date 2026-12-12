@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Consulta de Inscritos – Ceia de Final de Ano - 2026/2027</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f5efe3;--paper:#fffefa;--navy:#485b7c;--gold:#996f34;--gold2:#b98d4c;--line:#ede4d3;--ink:#2b2b26;--muted:#6f6a5e}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Instrument Sans",-apple-system,"Segoe UI",sans-serif;background:var(--cream);color:var(--ink);line-height:1.55}
+.hero{text-align:center;padding:44px 20px 4px}
+.hero img{max-width:200px;height:auto}
+.eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:12px;color:var(--gold);font-weight:600;margin:24px 0 10px}
+h1{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:clamp(30px,5vw,44px);line-height:1.1;margin:0 auto;max-width:680px;color:var(--navy)}
+h1 em{font-style:italic;color:var(--gold)}
+.sub{color:var(--muted);max-width:540px;margin:14px auto 0;font-size:16px}
+.rule{width:64px;height:2px;background:var(--gold2);margin:26px auto 0;border-radius:2px}
+.container{max-width:860px;margin:32px auto 24px;padding:0 18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:32px clamp(20px,5vw,40px);box-shadow:0 18px 45px rgba(72,91,124,.10)}
+label{display:block;font-size:14px;font-weight:600}
+input{width:100%;margin-top:7px;padding:13px 15px;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:12px;outline:none}
+input:focus{border-color:var(--gold2);box-shadow:0 0 0 4px rgba(185,141,76,.16)}
+.btn{width:100%;margin-top:18px;background:var(--navy);color:#fff;border:none;font:inherit;font-weight:600;font-size:16px;padding:15px;border-radius:999px;cursor:pointer}
+.btn:hover{background:#3a4a66}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn-sec{background:transparent;color:var(--gold);border:1.5px dashed var(--gold2);width:auto;padding:10px 20px;margin-top:0}
+.erro{color:#b3261e;font-weight:600;margin-top:14px;min-height:1.2em}
+.resumo{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-bottom:20px}
+@media(max-width:760px){.resumo{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:460px){.resumo{grid-template-columns:repeat(3,1fr)}}
+.numero{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 6px;text-align:center;min-width:0}
+.numero b{display:block;font-family:"Fraunces",Georgia,serif;font-size:30px;color:var(--navy);line-height:1.1}
+.numero span{display:block;font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:0;overflow-wrap:anywhere}
+.barra{display:flex;gap:12px;align-items:center;margin-bottom:20px;flex-wrap:wrap}
+.barra .busca{flex:1;min-width:220px}
+.barra input{margin-top:0}
+.atualizado{color:var(--muted);font-size:13.5px;width:100%}
+.inscricao{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:24px clamp(18px,4vw,30px);margin-bottom:18px;box-shadow:0 10px 30px rgba(72,91,124,.07)}
+.pessoa h2,.pessoa h3{font-family:"Fraunces",Georgia,serif;color:var(--navy);margin:0;font-weight:600}
+.pessoa h2{font-size:24px}
+.pessoa h3{font-size:19px}
+.selo{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:999px;vertical-align:middle;margin-left:8px}
+.selo-inscrito{background:var(--navy);color:#fff}
+.selo-acompanhante{background:rgba(185,141,76,.16);color:var(--gold);border:1px solid var(--gold2)}
+.dados{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px 22px;margin-top:12px;font-size:15px}
+.dados div span{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.dados a{color:var(--navy);font-weight:600;text-decoration:none}
+.dados a:hover{text-decoration:underline}
+.btn-whats{display:inline-block;background:#1faa55;color:#fff!important;font-weight:600;font-size:13.5px;padding:5px 14px;border-radius:999px;margin-left:6px;vertical-align:middle}
+.btn-whats:hover{background:#178a44;text-decoration:none!important}
+.convidados{margin:18px 0 0 14px;padding-left:18px;border-left:3px solid var(--line)}
+.convidados .pessoa{padding:14px 0;border-top:1px dashed var(--line)}
+.convidados .pessoa:first-child{border-top:none;padding-top:4px}
+.sem-convidados{color:var(--muted);font-style:italic;margin-top:14px}
+.vazio{text-align:center;color:var(--muted);padding:36px 10px}
+.foot{text-align:center;color:var(--muted);font-size:14px;padding:8px 20px 44px}
+.foot .verse{font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:16px;color:var(--navy)}
+.oculto{display:none}
+</style>
+</head>
+<body>
+<header class="hero">
+  <img src="https://yahcampinas.com.br/logo-yah-campinas-20261029.png" alt="YAH Church Campinas">
+  <p class="eyebrow">YAH Church Campinas</p>
+  <h1>Consulta de Inscritos – Ceia de Final de Ano <em>2026/2027</em></h1>
+  <p class="sub">Área restrita da organização. Informe seu usuário e senha para ver os inscritos e seus convidados.</p>
+  <div class="rule"></div>
+</header>
+
+<main class="container">
+  <section class="card" id="telaSenha">
+    <form id="formSenha">
+      <label>Usuário
+        <input type="text" id="usuario" autocomplete="username" required>
+      </label>
+      <label style="margin-top:14px">Senha
+        <input type="password" id="senha" autocomplete="current-password" required>
+      </label>
+      <button type="submit" class="btn" id="btnEntrar">Entrar</button>
+      <p class="erro" id="erroSenha" role="alert"></p>
+    </form>
+  </section>
+
+  <section id="telaConsulta" class="oculto">
+    <div class="resumo" id="resumo"></div>
+    <div class="barra">
+      <div class="busca"><input type="search" id="busca" placeholder="Buscar por nome, telefone ou e-mail" aria-label="Buscar"></div>
+      <button type="button" class="btn btn-sec" id="btnAtualizar">Atualizar</button>
+      <button type="button" class="btn btn-sec" id="btnSair">Sair</button>
+      <span class="atualizado" id="atualizado"></span>
+    </div>
+    <div id="lista"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p class="verse">“Até que o mundo todo ouça.”</p>
+  <p>R. Joaquim Norberto, 84 – Jardim Santa Genebra · Campinas – SP</p>
+</footer>
+
+<script>
+const SUPABASE_URL = "https://omcizwudjqliclbznzva.supabase.co";
+const SUPABASE_KEY = "sb_publishable_HhEaCbDyDIs4s39LhYWfvg_omHtGIMw";
+let inscricoes = [];
+
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function idadeEm(nasc, ref) {
+  let i = ref.getFullYear() - nasc.getFullYear();
+  if (ref.getMonth() < nasc.getMonth() || (ref.getMonth() === nasc.getMonth() && ref.getDate() < nasc.getDate())) i--;
+  return i;
+}
+function fmtData(iso) {
+  if (!iso) return "—";
+  const [a, m, d] = String(iso).slice(0, 10).split("-");
+  return d + "/" + m + "/" + a;
+}
+function fmtDataHora(iso) {
+  if (!iso) return "—";
+  const dt = new Date(iso);
+  return dt.toLocaleDateString("pt-BR") + " às " + dt.toLocaleTimeString("pt-BR", {hour: "2-digit", minute: "2-digit"});
+}
+function nascimentoComIdade(iso) {
+  if (!iso) return "—";
+  const nasc = new Date(String(iso).slice(0, 10) + "T00:00:00");
+  const anos = idadeEm(nasc, new Date());
+  return fmtData(iso) + " (" + anos + (anos === 1 ? " ano" : " anos") + ")";
+}
+function linksTelefone(tel) {
+  if (!tel) return "—";
+  const digitos = String(tel).replace(/\D/g, "");
+  const whats = digitos.length >= 12 ? digitos : "55" + digitos;
+  return '<a href="tel:+55' + digitos + '">' + esc(tel) + '</a> <a class="btn-whats" href="https://wa.me/' + whats + '" target="_blank" rel="noopener">WhatsApp</a>';
+}
+
+function dadosPessoa(p, ehInscrito) {
+  const linhas = [
+    ["Sexo", esc(p.sexo || "—")],
+    ["Data de nascimento", nascimentoComIdade(p.data_nascimento)],
+    ["Na Ceia", p.adulto ? "Adulto" : "Criança"],
+    ["Telefone", linksTelefone(p.telefone)],
+  ];
+  if (ehInscrito) {
+    linhas.push(["E-mail", p.email ? '<a href="mailto:' + esc(p.email) + '">' + esc(p.email) + "</a>" : "—"]);
+    linhas.push(["Inscrição feita em", fmtDataHora(p.criado_em)]);
+  }
+  return '<div class="dados">' + linhas.map(([rotulo, valor]) =>
+    "<div><span>" + rotulo + "</span>" + valor + "</div>").join("") + "</div>";
+}
+
+function renderizar() {
+  const termo = document.getElementById("busca").value.trim().toLowerCase();
+  const combina = (p) => !termo || [p.nome, p.telefone, p.email]
+    .some((v) => String(v ?? "").toLowerCase().includes(termo));
+
+  let pessoas = 0, homens = 0, mulheres = 0, adultos = 0, criancas = 0, acompanhantes = 0;
+  for (const i of inscricoes) {
+    for (const p of [i, ...(i.acompanhantes || [])]) {
+      pessoas++;
+      if (p.sexo === "Masculino") homens++; else if (p.sexo === "Feminino") mulheres++;
+      if (p.adulto) adultos++; else criancas++;
+    }
+    acompanhantes += (i.acompanhantes || []).length;
+  }
+  const numeros = [
+    [pessoas, "Pessoas"], [inscricoes.length, "Inscrições"], [acompanhantes, "Convidados"],
+    [homens, "Homens"], [mulheres, "Mulheres"], [adultos, "Adultos"], [criancas, "Crianças"],
+  ];
+  document.getElementById("resumo").innerHTML = numeros.map(([n, rotulo]) =>
+    '<div class="numero"><b>' + n + "</b><span>" + rotulo + "</span></div>").join("");
+
+  const visiveis = inscricoes
+    .map((i) => ({ inscrito: i, convidados: (i.acompanhantes || []).filter(combina), mostraInscrito: combina(i) }))
+    .filter((g) => g.mostraInscrito || g.convidados.length > 0);
+
+  const lista = document.getElementById("lista");
+  if (!visiveis.length) {
+    lista.innerHTML = '<div class="card vazio">Nenhuma inscrição encontrada.</div>';
+    return;
+  }
+  lista.innerHTML = visiveis.map(({ inscrito: i, convidados, mostraInscrito }) => {
+    const todos = i.acompanhantes || [];
+    const mostrar = mostraInscrito ? todos : convidados;
+    const convidadosHtml = mostrar.length
+      ? '<div class="convidados">' + mostrar.map((a) =>
+          '<article class="pessoa"><h3>' + esc(a.nome) +
+          '<span class="selo selo-acompanhante">Convidado</span></h3>' +
+          dadosPessoa(a, false) + "</article>").join("") + "</div>"
+      : '<p class="sem-convidados">Sem convidados.</p>';
+    return '<section class="inscricao"><article class="pessoa"><h2>' + esc(i.nome) +
+      '<span class="selo selo-inscrito">Inscrito</span></h2>' +
+      dadosPessoa(i, true) + "</article>" + convidadosHtml + "</section>";
+  }).join("");
+}
+
+async function buscar(usuario, senha) {
+  const r = await fetch(SUPABASE_URL + "/rest/v1/rpc/ceia_consulta_usuario", {
+    method: "POST",
+    headers: {
+      "apikey": SUPABASE_KEY,
+      "Authorization": "Bearer " + SUPABASE_KEY,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ p_usuario: usuario, p_senha: senha }),
+  });
+  if (!r.ok) throw new Error(r.status === 400 ? "nao autorizado" : "erro " + r.status);
+  return r.json();
+}
+
+async function entrar(usuario, senha) {
+  inscricoes = await buscar(usuario, senha);
+  sessionStorage.setItem("ceia-consulta-usuario", usuario);
+  sessionStorage.setItem("ceia-consulta-senha", senha);
+  document.getElementById("telaSenha").classList.add("oculto");
+  document.getElementById("telaConsulta").classList.remove("oculto");
+  document.getElementById("atualizado").textContent =
+    "Atualizado às " + new Date().toLocaleTimeString("pt-BR", {hour: "2-digit", minute: "2-digit", second: "2-digit"});
+  renderizar();
+}
+
+document.getElementById("formSenha").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const btn = document.getElementById("btnEntrar");
+  const erro = document.getElementById("erroSenha");
+  btn.disabled = true; btn.textContent = "Entrando..."; erro.textContent = "";
+  try {
+    await entrar(document.getElementById("usuario").value.trim(), document.getElementById("senha").value);
+  } catch (err) {
+    erro.textContent = err.message === "nao autorizado"
+      ? "Usuário ou senha incorretos. Confira e tente de novo."
+      : "Não foi possível consultar agora. Tente novamente em instantes.";
+  } finally {
+    btn.disabled = false; btn.textContent = "Entrar";
+  }
+});
+document.getElementById("busca").addEventListener("input", renderizar);
+document.getElementById("btnAtualizar").addEventListener("click", async () => {
+  const usuario = sessionStorage.getItem("ceia-consulta-usuario");
+  const senha = sessionStorage.getItem("ceia-consulta-senha");
+  if (usuario && senha) { try { await entrar(usuario, senha); } catch (e) { /* mantém a lista atual */ } }
+});
+document.getElementById("btnSair").addEventListener("click", () => {
+  sessionStorage.removeItem("ceia-consulta-usuario");
+  sessionStorage.removeItem("ceia-consulta-senha");
+  inscricoes = [];
+  document.getElementById("senha").value = "";
+  document.getElementById("telaConsulta").classList.add("oculto");
+  document.getElementById("telaSenha").classList.remove("oculto");
+});
+
+const usuarioSalvo = sessionStorage.getItem("ceia-consulta-usuario");
+const senhaSalva = sessionStorage.getItem("ceia-consulta-senha");
+if (usuarioSalvo && senhaSalva) {
+  document.getElementById("usuario").value = usuarioSalvo;
+  entrar(usuarioSalvo, senhaSalva).catch(() => {
+    sessionStorage.removeItem("ceia-consulta-usuario");
+    sessionStorage.removeItem("ceia-consulta-senha");
+  });
+}
+</script>
+</body>
+</html>
