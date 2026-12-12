@@ -34,6 +34,8 @@ input:not([type=radio]):focus,select:focus{border-color:var(--gold2);box-shadow:
 .check{display:flex;align-items:center;gap:9px;font-weight:500;cursor:pointer}
 .check input{accent-color:var(--gold);width:18px;height:18px;margin:0}
 .radio input{accent-color:var(--gold);width:18px;height:18px;margin:0}
+.idade{display:block;margin-top:6px;font-size:13.5px;font-weight:500;color:var(--gold);min-height:1.2em}
+.idade.erro{color:#b3261e}
 .acompanhante{border-top:1px solid var(--line);padding-top:22px;margin-top:22px}
 .acompanhante h4{font-family:"Fraunces",Georgia,serif;font-size:18px;color:var(--gold);margin:0 0 16px;font-weight:600}
 .btn-add{margin-top:24px;background:transparent;border:1.5px dashed var(--gold2);color:var(--gold);font:inherit;font-weight:600;font-size:15px;padding:13px 22px;border-radius:999px;cursor:pointer;width:100%}
@@ -62,7 +64,7 @@ input:not([type=radio]):focus,select:focus{border-color:var(--gold2);box-shadow:
       <p class="legend-sub">Quem está fazendo a inscrição.</p>
       <div class="grid">
         <label class="full">Nome completo<input type="text" name="nome" required autocomplete="name"></label>
-        <label>Data de nascimento<input type="date" name="dataNascimento" required></label>
+        <label>Data de nascimento<input type="date" name="dataNascimento" required><span class="idade" aria-live="polite"></span></label>
         <div><span class="field-label">Sexo</span><div class="radio-group"><label class="radio"><input type="radio" name="sexo" value="Masculino" required> Masculino</label><label class="radio"><input type="radio" name="sexo" value="Feminino"> Feminino</label></div></div>
         <label>Telefone (com DDD)<input type="tel" name="telefone" required placeholder="(99)99999-9999" inputmode="tel" maxlength="14" autocomplete="tel"></label>
         <label>E-mail<input type="email" name="email" required autocomplete="email"></label>
@@ -86,6 +88,27 @@ input:not([type=radio]):focus,select:focus{border-color:var(--gold2);box-shadow:
 let count=0;
 function formatarTelefone(v){let d=v.replace(/\D/g,'');if(d.length>11&&d.startsWith('55'))d=d.slice(2);d=d.slice(0,11);if(d.length<=2)return d.length?'('+d:'';if(d.length<=6)return '('+d.slice(0,2)+')'+d.slice(2);if(d.length<=10)return '('+d.slice(0,2)+')'+d.slice(2,6)+'-'+d.slice(6);return '('+d.slice(0,2)+')'+d.slice(2,7)+'-'+d.slice(7);}
 document.addEventListener('input',function(e){if(e.target.type==='tel'){e.target.value=formatarTelefone(e.target.value);}});
+function idadeEm(nasc,ref){let i=ref.getFullYear()-nasc.getFullYear();if(ref.getMonth()<nasc.getMonth()||(ref.getMonth()===nasc.getMonth()&&ref.getDate()<nasc.getDate()))i--;return i;}
+function mostrarIdade(input){
+  const span=input.closest('label')?input.closest('label').querySelector('.idade'):null;
+  if(!span)return;
+  span.classList.remove('erro');
+  if(!input.value){span.textContent='';return;}
+  const nasc=new Date(input.value+'T00:00:00');
+  const hoje=new Date();hoje.setHours(0,0,0,0);
+  if(isNaN(nasc)||nasc>hoje){span.textContent='Confira a data de nascimento.';span.classList.add('erro');return;}
+  const anos=idadeEm(nasc,hoje);
+  let txt;
+  if(anos>=1){txt='Idade: '+anos+(anos===1?' ano':' anos');}
+  else{let meses=(hoje.getFullYear()-nasc.getFullYear())*12+(hoje.getMonth()-nasc.getMonth());if(hoje.getDate()<nasc.getDate())meses--;txt='Idade: '+meses+(meses===1?' mês':' meses');}
+  if(input.name.indexOf('acompanhante_')===0){
+    const naCeia=idadeEm(nasc,new Date(2026,11,31));
+    txt+=' · '+(naCeia>=12?'adulto':'criança')+' na Ceia';
+  }
+  span.textContent=txt;
+}
+document.addEventListener('input',function(e){if(e.target.type==='date')mostrarIdade(e.target);});
+document.addEventListener('change',function(e){if(e.target.type==='date')mostrarIdade(e.target);});
 function addAcompanhante(){
   if(count>=8){alert("Limite de 8 acompanhantes atingido");return;}
   count++;
@@ -96,7 +119,7 @@ function addAcompanhante(){
     <div class="grid">
       <label class="full">Nome completo<input type="text" name="acompanhante_nome_${count}" required></label>
       <div><span class="field-label">Sexo</span><div class="radio-group"><label class="radio"><input type="radio" name="acompanhante_sexo_${count}" value="Masculino" required> Masculino</label><label class="radio"><input type="radio" name="acompanhante_sexo_${count}" value="Feminino"> Feminino</label></div></div>
-      <label>Data de nascimento<input type="date" name="acompanhante_dataNascimento_${count}" required></label>
+      <label>Data de nascimento<input type="date" name="acompanhante_dataNascimento_${count}" required><span class="idade" aria-live="polite"></span></label>
       <label class="full">Telefone (com DDD)<input type="tel" name="acompanhante_telefone_${count}" required placeholder="(99)99999-9999" inputmode="tel" maxlength="14"></label>
       <label class="check full"><input type="checkbox" onchange="mesmoTelefone(this,${count})"> Usar o mesmo telefone do inscrito principal</label>
     </div>`;
