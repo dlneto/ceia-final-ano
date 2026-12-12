@@ -71,10 +71,10 @@ input:not([type=radio]):focus,select:focus{border-color:var(--gold2);box-shadow:
       </div>
     </fieldset>
     <fieldset>
-      <legend>Acompanhantes</legend>
-      <p class="legend-sub">Você pode inscrever até 8 acompanhantes.</p>
+      <legend>Convidados</legend>
+      <p class="legend-sub">Você pode inscrever até 8 convidados.</p>
       <div id="acompanhantes"></div>
-      <button type="button" class="btn-add" onclick="addAcompanhante()">+ Adicionar acompanhante</button>
+      <button type="button" class="btn-add" onclick="addAcompanhante()">+ Adicionar convidado</button>
     </fieldset>
     <button type="submit" class="btn-submit" id="btnEnviar">Enviar inscrição</button>
     <p class="aviso-email">Após enviar, guarde a confirmação que aparecerá na tela.</p>
@@ -110,12 +110,12 @@ function mostrarIdade(input){
 document.addEventListener('input',function(e){if(e.target.type==='date')mostrarIdade(e.target);});
 document.addEventListener('change',function(e){if(e.target.type==='date')mostrarIdade(e.target);});
 function addAcompanhante(){
-  if(count>=8){alert("Limite de 8 acompanhantes atingido");return;}
+  if(count>=8){alert("Limite de 8 convidados atingido");return;}
   count++;
   const div=document.createElement("div");
   div.className="acompanhante";
   div.innerHTML=`
-    <h4>Acompanhante ${count}</h4>
+    <h4>Convidado ${count}</h4>
     <div class="grid">
       <label class="full">Nome completo<input type="text" name="acompanhante_nome_${count}" required></label>
       <div><span class="field-label">Sexo</span><div class="radio-group"><label class="radio"><input type="radio" name="acompanhante_sexo_${count}" value="Masculino" required> Masculino</label><label class="radio"><input type="radio" name="acompanhante_sexo_${count}" value="Feminino"> Feminino</label></div></div>
