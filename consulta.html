@@ -133,7 +133,7 @@ function linksTelefone(tel) {
   if (!tel) return "—";
   const digitos = String(tel).replace(/\D/g, "");
   const whats = digitos.length >= 12 ? digitos : "55" + digitos;
-  return '<a href="tel:+55' + digitos + '">' + esc(tel) + '</a> · <a href="https://wa.me/' + whats + '" target="_blank" rel="noopener">WhatsApp</a>';
+  return '<a href="tel:+55' + digitos + '">' + esc(tel) + '</a> <a class="btn-whats" href="https://wa.me/' + whats + '" target="_blank" rel="noopener">WhatsApp</a>';
 }
 
 function dadosPessoa(p, ehInscrito) {
