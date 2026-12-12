@@ -158,7 +158,7 @@ form.addEventListener("submit",async function(e){
       acompanhantes.push({inscricao_id:id,nome:fd.get("acompanhante_nome_"+i),sexo:fd.get("acompanhante_sexo_"+i),data_nascimento:nasc,telefone:fd.get("acompanhante_telefone_"+i),adulto:idade>=12});
     }
     if(acompanhantes.length) await supaInsert("acompanhantes",acompanhantes);
-    alert("Inscrição enviada com sucesso! Guarde esta confirmação na tela.");
+    alert("Inscrição enviada com sucesso! Você receberá um e-mail de confirmação.");
     form.reset();document.getElementById("acompanhantes").innerHTML="";count=0;
   }catch(err){
     alert("Houve um erro ao enviar. Tente novamente.");
