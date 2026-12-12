@@ -166,7 +166,7 @@ function renderizar() {
     acompanhantes += (i.acompanhantes || []).length;
   }
   const numeros = [
-    [pessoas, "Pessoas"], [inscricoes.length, "Inscrições"], [acompanhantes, "Acompanhantes"],
+    [pessoas, "Pessoas"], [inscricoes.length, "Inscrições"], [acompanhantes, "Convidados"],
     [homens, "Homens"], [mulheres, "Mulheres"], [adultos, "Adultos"], [criancas, "Crianças"],
   ];
   document.getElementById("resumo").innerHTML = numeros.map(([n, rotulo]) =>
@@ -187,9 +187,9 @@ function renderizar() {
     const convidadosHtml = mostrar.length
       ? '<div class="convidados">' + mostrar.map((a) =>
           '<article class="pessoa"><h3>' + esc(a.nome) +
-          '<span class="selo selo-acompanhante">Acompanhante</span></h3>' +
+          '<span class="selo selo-acompanhante">Convidado</span></h3>' +
           dadosPessoa(a, false) + "</article>").join("") + "</div>"
-      : '<p class="sem-convidados">Sem acompanhantes.</p>';
+      : '<p class="sem-convidados">Sem convidados.</p>';
     return '<section class="inscricao"><article class="pessoa"><h2>' + esc(i.nome) +
       '<span class="selo selo-inscrito">Inscrito</span></h2>' +
       dadosPessoa(i, true) + "</article>" + convidadosHtml + "</section>";
