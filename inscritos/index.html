@@ -143,8 +143,8 @@ function dadosPessoa(p, ehInscrito) {
     ["Na Ceia", p.adulto ? "Adulto" : "Criança"],
     ["Telefone", linksTelefone(p.telefone)],
   ];
+  linhas.push(["E-mail", p.email ? '<a href="mailto:' + esc(p.email) + '">' + esc(p.email) + "</a>" : "—"]);
   if (ehInscrito) {
-    linhas.push(["E-mail", p.email ? '<a href="mailto:' + esc(p.email) + '">' + esc(p.email) + "</a>" : "—"]);
     linhas.push(["Inscrição feita em", fmtDataHora(p.criado_em)]);
   }
   return '<div class="dados">' + linhas.map(([rotulo, valor]) =>
