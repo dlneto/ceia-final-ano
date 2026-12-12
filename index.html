@@ -64,7 +64,7 @@ input:not([type=radio]):focus,select:focus{border-color:var(--gold2);box-shadow:
         <label class="full">Nome completo<input type="text" name="nome" required autocomplete="name"></label>
         <label>Data de nascimento<input type="date" name="dataNascimento" required></label>
         <div><span class="field-label">Sexo</span><div class="radio-group"><label class="radio"><input type="radio" name="sexo" value="Masculino" required> Masculino</label><label class="radio"><input type="radio" name="sexo" value="Feminino"> Feminino</label></div></div>
-        <label>Telefone (com DDD)<input type="tel" name="telefone" required placeholder="5511999999999" autocomplete="tel"></label>
+        <label>Telefone (com DDD)<input type="tel" name="telefone" required placeholder="(99)99999-9999" inputmode="tel" maxlength="14" autocomplete="tel"></label>
         <label>E-mail<input type="email" name="email" required autocomplete="email"></label>
       </div>
     </fieldset>
@@ -84,6 +84,8 @@ input:not([type=radio]):focus,select:focus{border-color:var(--gold2);box-shadow:
 </footer>
 <script>
 let count=0;
+function formatarTelefone(v){let d=v.replace(/\D/g,'');if(d.length>11&&d.startsWith('55'))d=d.slice(2);d=d.slice(0,11);if(d.length<=2)return d.length?'('+d:'';if(d.length<=6)return '('+d.slice(0,2)+')'+d.slice(2);if(d.length<=10)return '('+d.slice(0,2)+')'+d.slice(2,6)+'-'+d.slice(6);return '('+d.slice(0,2)+')'+d.slice(2,7)+'-'+d.slice(7);}
+document.addEventListener('input',function(e){if(e.target.type==='tel'){e.target.value=formatarTelefone(e.target.value);}});
 function addAcompanhante(){
   if(count>=8){alert("Limite de 8 acompanhantes atingido");return;}
   count++;
@@ -95,7 +97,7 @@ function addAcompanhante(){
       <label class="full">Nome completo<input type="text" name="acompanhante_nome_${count}" required></label>
       <div><span class="field-label">Sexo</span><div class="radio-group"><label class="radio"><input type="radio" name="acompanhante_sexo_${count}" value="Masculino" required> Masculino</label><label class="radio"><input type="radio" name="acompanhante_sexo_${count}" value="Feminino"> Feminino</label></div></div>
       <label>Data de nascimento<input type="date" name="acompanhante_dataNascimento_${count}" required></label>
-      <label class="full">Telefone (com DDD)<input type="tel" name="acompanhante_telefone_${count}" required placeholder="5511999999999"></label>
+      <label class="full">Telefone (com DDD)<input type="tel" name="acompanhante_telefone_${count}" required placeholder="(99)99999-9999" inputmode="tel" maxlength="14"></label>
       <label class="check full"><input type="checkbox" onchange="mesmoTelefone(this,${count})"> Usar o mesmo telefone do inscrito principal</label>
     </div>`;
   document.getElementById("acompanhantes").appendChild(div);
