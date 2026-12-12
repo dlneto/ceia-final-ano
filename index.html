@@ -90,7 +90,7 @@ function formatarTelefone(v){let d=v.replace(/\D/g,'');if(d.length>11&&d.startsW
 document.addEventListener('input',function(e){if(e.target.type==='tel'){e.target.value=formatarTelefone(e.target.value);}});
 function idadeEm(nasc,ref){let i=ref.getFullYear()-nasc.getFullYear();if(ref.getMonth()<nasc.getMonth()||(ref.getMonth()===nasc.getMonth()&&ref.getDate()<nasc.getDate()))i--;return i;}
 function mostrarIdade(input){
-  const span=input.closest('label')?input.closest('label').querySelector('.idade'):null;
+  const span=(input.closest('label')||input.parentElement).querySelector('.idade');
   if(!span)return;
   span.classList.remove('erro');
   if(!input.value){span.textContent='';return;}
