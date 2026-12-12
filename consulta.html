@@ -62,14 +62,17 @@ input:focus{border-color:var(--gold2);box-shadow:0 0 0 4px rgba(185,141,76,.16)}
   <img src="https://yahcampinas.com.br/logo-yah-campinas-20261029.png" alt="YAH Church Campinas">
   <p class="eyebrow">YAH Church Campinas</p>
   <h1>Consulta de Inscritos – Ceia de Final de Ano <em>2026/2027</em></h1>
-  <p class="sub">Área restrita da organização. Informe a senha de consulta para ver os inscritos e seus convidados.</p>
+  <p class="sub">Área restrita da organização. Informe seu usuário e senha para ver os inscritos e seus convidados.</p>
   <div class="rule"></div>
 </header>
 
 <main class="container">
   <section class="card" id="telaSenha">
     <form id="formSenha">
-      <label>Senha de consulta
+      <label>Usuário
+        <input type="text" id="usuario" autocomplete="username" required>
+      </label>
+      <label style="margin-top:14px">Senha
         <input type="password" id="senha" autocomplete="current-password" required>
       </label>
       <button type="submit" class="btn" id="btnEntrar">Entrar</button>
@@ -189,23 +192,24 @@ function renderizar() {
   }).join("");
 }
 
-async function buscar(segredo) {
-  const r = await fetch(SUPABASE_URL + "/rest/v1/rpc/ceia_consulta", {
+async function buscar(usuario, senha) {
+  const r = await fetch(SUPABASE_URL + "/rest/v1/rpc/ceia_consulta_usuario", {
     method: "POST",
     headers: {
       "apikey": SUPABASE_KEY,
       "Authorization": "Bearer " + SUPABASE_KEY,
       "Content-Type": "application/json",
     },
-    body: JSON.stringify({ p_segredo: segredo }),
+    body: JSON.stringify({ p_usuario: usuario, p_senha: senha }),
   });
   if (!r.ok) throw new Error(r.status === 400 ? "nao autorizado" : "erro " + r.status);
   return r.json();
 }
 
-async function entrar(segredo) {
-  inscricoes = await buscar(segredo);
-  sessionStorage.setItem("ceia-consulta-segredo", segredo);
+async function entrar(usuario, senha) {
+  inscricoes = await buscar(usuario, senha);
+  sessionStorage.setItem("ceia-consulta-usuario", usuario);
+  sessionStorage.setItem("ceia-consulta-senha", senha);
   document.getElementById("telaSenha").classList.add("oculto");
   document.getElementById("telaConsulta").classList.remove("oculto");
   document.getElementById("atualizado").textContent =
@@ -219,10 +223,10 @@ document.getElementById("formSenha").addEventListener("submit", async (e) => {
   const erro = document.getElementById("erroSenha");
   btn.disabled = true; btn.textContent = "Entrando..."; erro.textContent = "";
   try {
-    await entrar(document.getElementById("senha").value.trim());
+    await entrar(document.getElementById("usuario").value.trim(), document.getElementById("senha").value);
   } catch (err) {
     erro.textContent = err.message === "nao autorizado"
-      ? "Senha incorreta. Confira e tente de novo."
+      ? "Usuário ou senha incorretos. Confira e tente de novo."
       : "Não foi possível consultar agora. Tente novamente em instantes.";
   } finally {
     btn.disabled = false; btn.textContent = "Entrar";
@@ -230,19 +234,28 @@ document.getElementById("formSenha").addEventListener("submit", async (e) => {
 });
 document.getElementById("busca").addEventListener("input", renderizar);
 document.getElementById("btnAtualizar").addEventListener("click", async () => {
-  const segredo = sessionStorage.getItem("ceia-consulta-segredo");
-  if (segredo) { try { await entrar(segredo); } catch (e) { /* mantém a lista atual */ } }
+  const usuario = sessionStorage.getItem("ceia-consulta-usuario");
+  const senha = sessionStorage.getItem("ceia-consulta-senha");
+  if (usuario && senha) { try { await entrar(usuario, senha); } catch (e) { /* mantém a lista atual */ } }
 });
 document.getElementById("btnSair").addEventListener("click", () => {
-  sessionStorage.removeItem("ceia-consulta-segredo");
+  sessionStorage.removeItem("ceia-consulta-usuario");
+  sessionStorage.removeItem("ceia-consulta-senha");
   inscricoes = [];
   document.getElementById("senha").value = "";
   document.getElementById("telaConsulta").classList.add("oculto");
   document.getElementById("telaSenha").classList.remove("oculto");
 });
 
-const salvo = sessionStorage.getItem("ceia-consulta-segredo");
-if (salvo) entrar(salvo).catch(() => sessionStorage.removeItem("ceia-consulta-segredo"));
+const usuarioSalvo = sessionStorage.getItem("ceia-consulta-usuario");
+const senhaSalva = sessionStorage.getItem("ceia-consulta-senha");
+if (usuarioSalvo && senhaSalva) {
+  document.getElementById("usuario").value = usuarioSalvo;
+  entrar(usuarioSalvo, senhaSalva).catch(() => {
+    sessionStorage.removeItem("ceia-consulta-usuario");
+    sessionStorage.removeItem("ceia-consulta-senha");
+  });
+}
 </script>
 </body>
 </html>
