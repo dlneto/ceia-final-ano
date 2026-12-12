@@ -77,7 +77,7 @@ input:not([type=radio]):focus,select:focus{border-color:var(--gold2);box-shadow:
       <button type="button" class="btn-add" onclick="addAcompanhante()">+ Adicionar convidado</button>
     </fieldset>
     <button type="submit" class="btn-submit" id="btnEnviar">Enviar inscrição</button>
-    <p class="aviso-email">Após enviar, guarde a confirmação que aparecerá na tela.</p>
+    <p class="aviso-email">Após enviar, você receberá um e-mail de confirmação.</p>
   </form>
 </main>
 <footer class="foot">
@@ -119,11 +119,22 @@ function addAcompanhante(){
     <div class="grid">
       <label class="full">Nome completo<input type="text" name="acompanhante_nome_${count}" required></label>
       <div><span class="field-label">Sexo</span><div class="radio-group"><label class="radio"><input type="radio" name="acompanhante_sexo_${count}" value="Masculino" required> Masculino</label><label class="radio"><input type="radio" name="acompanhante_sexo_${count}" value="Feminino"> Feminino</label></div></div>
-      <label>Data de nascimento<input type="date" name="acompanhante_dataNascimento_${count}" required><span class="idade" aria-live="polite"></span></label>
+      <div><span class="field-label">Data de nascimento</span><input type="date" name="acompanhante_dataNascimento_${count}" required><span class="idade" aria-live="polite"></span>
+      <div class="radio-group" style="flex-wrap:wrap">
+        <label class="radio"><input type="radio" name="acompanhante_semData_${count}" value="adulto" onclick="semData(this,${count})"> Não sei, mas é adulto</label>
+        <label class="radio"><input type="radio" name="acompanhante_semData_${count}" value="crianca" onclick="semData(this,${count})"> Não sei, mas é criança</label>
+      </div></div>
       <label class="full">Telefone (com DDD)<input type="tel" name="acompanhante_telefone_${count}" required placeholder="(99)99999-9999" inputmode="tel" maxlength="14"></label>
       <label class="check full"><input type="checkbox" onchange="mesmoTelefone(this,${count})"> Usar o mesmo telefone do inscrito principal</label>
     </div>`;
   document.getElementById("acompanhantes").appendChild(div);
+}
+function semData(radio,n){
+  const data=document.querySelector(`[name="acompanhante_dataNascimento_${n}"]`);
+  if(radio.dataset.ativo){radio.checked=false;delete radio.dataset.ativo;data.disabled=false;data.required=true;return;}
+  document.querySelectorAll(`[name="acompanhante_semData_${n}"]`).forEach(r=>delete r.dataset.ativo);
+  radio.dataset.ativo="1";data.value="";data.disabled=true;data.required=false;
+  const span=data.parentElement.querySelector('.idade');if(span)span.textContent='';
 }
 function mesmoTelefone(cb,n){
   const tel=document.querySelector(`[name="acompanhante_telefone_${n}"]`);
@@ -151,11 +162,17 @@ form.addEventListener("submit",async function(e){
     await supaInsert("inscricoes",{id:id,nome:fd.get("nome"),data_nascimento:fd.get("dataNascimento"),sexo:fd.get("sexo"),telefone:fd.get("telefone"),email:fd.get("email")});
     const acompanhantes=[];
     for(let i=1;i<=count;i++){
-      const nasc=fd.get("acompanhante_dataNascimento_"+i);
-      const ceia=new Date(2026,11,31),dn=new Date(nasc+"T12:00:00");
-      let idade=ceia.getFullYear()-dn.getFullYear();
-      if(ceia.getMonth()<dn.getMonth()||(ceia.getMonth()===dn.getMonth()&&ceia.getDate()<dn.getDate()))idade--;
-      acompanhantes.push({inscricao_id:id,nome:fd.get("acompanhante_nome_"+i),sexo:fd.get("acompanhante_sexo_"+i),data_nascimento:nasc,telefone:fd.get("acompanhante_telefone_"+i),adulto:idade>=12});
+      const semDataVal=fd.get("acompanhante_semData_"+i);
+      const nasc=semDataVal?null:fd.get("acompanhante_dataNascimento_"+i);
+      let adulto;
+      if(semDataVal){adulto=semDataVal==="adulto";}
+      else{
+        const ceia=new Date(2026,11,31),dn=new Date(nasc+"T12:00:00");
+        let idade=ceia.getFullYear()-dn.getFullYear();
+        if(ceia.getMonth()<dn.getMonth()||(ceia.getMonth()===dn.getMonth()&&ceia.getDate()<dn.getDate()))idade--;
+        adulto=idade>=12;
+      }
+      acompanhantes.push({inscricao_id:id,nome:fd.get("acompanhante_nome_"+i),sexo:fd.get("acompanhante_sexo_"+i),data_nascimento:nasc,telefone:fd.get("acompanhante_telefone_"+i),adulto:adulto});
     }
     if(acompanhantes.length) await supaInsert("acompanhantes",acompanhantes);
     alert("Inscrição enviada com sucesso! Você receberá um e-mail de confirmação.");

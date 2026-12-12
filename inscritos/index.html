@@ -124,7 +124,7 @@ function fmtDataHora(iso) {
   return dt.toLocaleDateString("pt-BR") + " às " + dt.toLocaleTimeString("pt-BR", {hour: "2-digit", minute: "2-digit"});
 }
 function nascimentoComIdade(iso) {
-  if (!iso) return "—";
+  if (!iso) return "Não informada";
   const nasc = new Date(String(iso).slice(0, 10) + "T00:00:00");
   const anos = idadeEm(nasc, new Date());
   return fmtData(iso) + " (" + anos + (anos === 1 ? " ano" : " anos") + ")";
