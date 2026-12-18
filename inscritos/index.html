@@ -38,6 +38,12 @@ input:focus{border-color:var(--gold2);box-shadow:0 0 0 4px rgba(185,141,76,.16)}
 .barra .busca{flex:1;min-width:220px}
 .barra input{margin-top:0}
 .atualizado{color:var(--muted);font-size:13.5px;width:100%}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.filtro{font:inherit;font-size:14.5px;font-weight:600;padding:9px 18px;border-radius:999px;border:1.5px solid var(--gold2);background:var(--paper);color:var(--gold);cursor:pointer;min-height:44px}
+.filtro:hover{border-color:var(--gold)}
+.filtro.ativo{background:var(--navy);border-color:var(--navy);color:#fff}
+.mostrando{color:var(--muted);font-size:14px;margin:0 0 16px}
+.contexto{color:var(--muted);font-size:14.5px;font-style:italic;margin:0 0 6px}
 .inscricao{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:24px clamp(18px,4vw,30px);margin-bottom:18px;box-shadow:0 10px 30px rgba(72,91,124,.07)}
 .pessoa h2,.pessoa h3{font-family:"Fraunces",Georgia,serif;color:var(--navy);margin:0;font-weight:600}
 .pessoa h2{font-size:24px}
@@ -92,6 +98,16 @@ input:focus{border-color:var(--gold2);box-shadow:0 0 0 4px rgba(185,141,76,.16)}
       <button type="button" class="btn btn-sec" id="btnSair">Sair</button>
       <span class="atualizado" id="atualizado"></span>
     </div>
+    <div class="filtros" id="filtros" role="group" aria-label="Filtrar inscritos">
+      <button type="button" class="filtro" data-filtro="todos">Todos</button>
+      <button type="button" class="filtro" data-grupo="faixa" data-valor="adulto">Adultos</button>
+      <button type="button" class="filtro" data-grupo="faixa" data-valor="crianca">Crianças</button>
+      <button type="button" class="filtro" data-grupo="sexo" data-valor="Masculino">Homem</button>
+      <button type="button" class="filtro" data-grupo="sexo" data-valor="Feminino">Mulher</button>
+      <button type="button" class="filtro" data-grupo="tipo" data-valor="inscrito">Inscritos</button>
+      <button type="button" class="filtro" data-grupo="tipo" data-valor="convidado">Convidados</button>
+    </div>
+    <p class="mostrando" id="mostrando"></p>
     <div id="lista"></div>
   </section>
 </main>
@@ -105,6 +121,25 @@ input:focus{border-color:var(--gold2);box-shadow:0 0 0 4px rgba(185,141,76,.16)}
 const SUPABASE_URL = "https://omcizwudjqliclbznzva.supabase.co";
 const SUPABASE_KEY = "sb_publishable_HhEaCbDyDIs4s39LhYWfvg_omHtGIMw";
 let inscricoes = [];
+const filtros = { faixa: null, sexo: null, tipo: null };
+
+function passaFiltro(p, tipo) {
+  if (filtros.faixa === "adulto" && !p.adulto) return false;
+  if (filtros.faixa === "crianca" && p.adulto) return false;
+  if (filtros.sexo && p.sexo !== filtros.sexo) return false;
+  if (filtros.tipo && filtros.tipo !== tipo) return false;
+  return true;
+}
+function atualizarBotoesFiltro() {
+  const algumAtivo = filtros.faixa || filtros.sexo || filtros.tipo;
+  document.querySelectorAll("#filtros .filtro").forEach((btn) => {
+    if (btn.dataset.filtro === "todos") {
+      btn.classList.toggle("ativo", !algumAtivo);
+    } else {
+      btn.classList.toggle("ativo", filtros[btn.dataset.grupo] === btn.dataset.valor);
+    }
+  });
+}
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
@@ -173,26 +208,42 @@ function renderizar() {
     '<div class="numero"><b>' + n + "</b><span>" + rotulo + "</span></div>").join("");
 
   const visiveis = inscricoes
-    .map((i) => ({ inscrito: i, convidados: (i.acompanhantes || []).filter(combina), mostraInscrito: combina(i) }))
+    .map((i) => ({
+      inscrito: i,
+      convidados: (i.acompanhantes || []).filter((a) =>
+        passaFiltro(a, "convidado") && (combina(a) || combina(i))),
+      mostraInscrito: combina(i) && passaFiltro(i, "inscrito"),
+    }))
     .filter((g) => g.mostraInscrito || g.convidados.length > 0);
+
+  const exibidas = visiveis.reduce((soma, g) =>
+    soma + (g.mostraInscrito ? 1 : 0) + g.convidados.length, 0);
+  document.getElementById("mostrando").textContent =
+    "Mostrando " + exibidas + " de " + pessoas + (pessoas === 1 ? " pessoa" : " pessoas");
 
   const lista = document.getElementById("lista");
   if (!visiveis.length) {
-    lista.innerHTML = '<div class="card vazio">Nenhuma inscrição encontrada.</div>';
+    lista.innerHTML = '<div class="card vazio">Nenhuma pessoa encontrada com essa busca e esses filtros.</div>';
     return;
   }
   lista.innerHTML = visiveis.map(({ inscrito: i, convidados, mostraInscrito }) => {
     const todos = i.acompanhantes || [];
-    const mostrar = mostraInscrito ? todos : convidados;
-    const convidadosHtml = mostrar.length
-      ? '<div class="convidados">' + mostrar.map((a) =>
+    const convidadosHtml = convidados.length
+      ? '<div class="convidados">' + convidados.map((a) =>
           '<article class="pessoa"><h3>' + esc(a.nome) +
           '<span class="selo selo-acompanhante">Convidado</span></h3>' +
           dadosPessoa(a, false) + "</article>").join("") + "</div>"
-      : '<p class="sem-convidados">Sem convidados.</p>';
-    return '<section class="inscricao"><article class="pessoa"><h2>' + esc(i.nome) +
-      '<span class="selo selo-inscrito">Inscrito</span></h2>' +
-      dadosPessoa(i, true) + "</article>" + convidadosHtml + "</section>";
+      : (mostraInscrito
+          ? '<p class="sem-convidados">' + (todos.length
+              ? "Nenhum convidado neste filtro."
+              : "Sem convidados.") + "</p>"
+          : "");
+    const cabecalho = mostraInscrito
+      ? '<article class="pessoa"><h2>' + esc(i.nome) +
+        '<span class="selo selo-inscrito">Inscrito</span></h2>' +
+        dadosPessoa(i, true) + "</article>"
+      : '<p class="contexto">Convidados de ' + esc(i.nome) + "</p>";
+    return '<section class="inscricao">' + cabecalho + convidadosHtml + "</section>";
   }).join("");
 }
 
@@ -237,6 +288,19 @@ document.getElementById("formSenha").addEventListener("submit", async (e) => {
   }
 });
 document.getElementById("busca").addEventListener("input", renderizar);
+document.getElementById("filtros").addEventListener("click", (e) => {
+  const btn = e.target.closest(".filtro");
+  if (!btn) return;
+  if (btn.dataset.filtro === "todos") {
+    filtros.faixa = filtros.sexo = filtros.tipo = null;
+  } else {
+    const grupo = btn.dataset.grupo;
+    filtros[grupo] = filtros[grupo] === btn.dataset.valor ? null : btn.dataset.valor;
+  }
+  atualizarBotoesFiltro();
+  renderizar();
+});
+atualizarBotoesFiltro();
 document.getElementById("btnAtualizar").addEventListener("click", async () => {
   const usuario = sessionStorage.getItem("ceia-consulta-usuario");
   const senha = sessionStorage.getItem("ceia-consulta-senha");
@@ -246,6 +310,9 @@ document.getElementById("btnSair").addEventListener("click", () => {
   sessionStorage.removeItem("ceia-consulta-usuario");
   sessionStorage.removeItem("ceia-consulta-senha");
   inscricoes = [];
+  filtros.faixa = filtros.sexo = filtros.tipo = null;
+  atualizarBotoesFiltro();
+  document.getElementById("busca").value = "";
   document.getElementById("senha").value = "";
   document.getElementById("telaConsulta").classList.add("oculto");
   document.getElementById("telaSenha").classList.remove("oculto");
